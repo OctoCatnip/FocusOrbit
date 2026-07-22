@@ -1,0 +1,28 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Task {
+  id        String    @id @default(uuid())
+  title     String
+  column    String    @default("todo") // "todo", "progress", or "done"
+  createdAt DateTime  @default(now())
+}
+
+model UserSetting {
+  id            Int      @id @default(1)
+  themeMode     String   @default("Light")   // "light" or "dark"
+  activityLogs  Json     @default("{}")      // Stores {"2026-07-21": 3}
+  updatedAt     DateTime @updatedAt
+}

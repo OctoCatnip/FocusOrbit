@@ -1,0 +1,6 @@
+{
+    "require": {
+        "laravel/framework": "^13.20",
+        "inertiajs/inertia-laravel": "^3.1"
+    }
+}
